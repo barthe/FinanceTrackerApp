@@ -6,10 +6,16 @@ together.
 
 ## Unreleased
 
-- **A fresh install opens in the dark theme.** The seeded `theme` setting and the
-  pre-paint fallback in `index.html` both default to dark. Existing installs keep
-  the theme they already stored; the toolbar toggle still cycles light, dark and
-  system.
+- **A fresh install follows the system appearance.** The seeded `theme` setting
+  is `auto` instead of `light`, and `index.html` resolves the system theme before
+  first paint, so a dark Mac no longer opens a white app. The toolbar toggle still
+  cycles light, dark and auto. Existing installs keep the theme they already
+  stored: one that never chose one may show the system theme for a frame on the
+  first launch after upgrading, because the inline script cannot read the
+  database.
+- **`readPreference` and `currentTheme` agree on what is painted.** Both read the
+  `data-theme` attribute as their fallback instead of two different hardcoded
+  themes.
 
 ## 0.7.2
 

@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-bs-theme="dark">
+<html lang="en" data-theme="light" data-bs-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0b0e12" />
+    <meta name="theme-color" content="#ffffff" />
     <title>FinanceTracker</title>
 
     <!--
       Theme is resolved BEFORE first paint, exactly as FinanceTracker's
       base.html does it: applying it after mount flashes white on every dark
-      page load. Stored preference is 'light' | 'dark' | 'auto'.
+      page load. Stored preference is 'light' | 'dark' | 'auto'; with nothing
+      stored the app follows the system, which is also the seeded default.
     -->
     <script>
       (function () {
@@ -33,12 +34,19 @@
             : "light";
         }
 
-        var preference = stored() || "dark";
+        var preference = stored() || "auto";
         var resolved = preference === "auto" ? systemTheme() : preference;
 
         root.setAttribute("data-theme", resolved);
         root.setAttribute("data-bs-theme", resolved);
         root.style.colorScheme = resolved;
+
+        // `applyTheme` keeps this in step afterwards; the first paint needs it
+        // too, or a system-dark launch shows a light title bar hint.
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", resolved === "dark" ? "#0b0e12" : "#ffffff");
+        }
 
         window.__themePreference = preference;
         window.__themeResolved = resolved;
