@@ -10,9 +10,11 @@ together.
   is `auto` instead of `light`, and `index.html` resolves the system theme before
   first paint, so a dark Mac no longer opens a white app. The toolbar toggle still
   cycles light, dark and auto. Existing installs keep the theme they already
-  stored: one that never chose one may show the system theme for a frame on the
-  first launch after upgrading, because the inline script cannot read the
-  database.
+  stored: one whose stored theme differs from the system may show the system
+  theme for a moment on the first launch after upgrading — about a quarter of a
+  second, until the setting loads — because the inline script cannot read the
+  database. After that launch the preference is mirrored to `localStorage` and
+  the moment is gone.
 - **`readPreference` and `currentTheme` agree on what is painted.** Both read the
   `data-theme` attribute as their fallback instead of two different hardcoded
   themes.
